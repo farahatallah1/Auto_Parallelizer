@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>StencilGuard - Parallel Code Analyzer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Geist:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-error": "#690005",
+            "inverse-on-surface": "#283044",
+            "on-secondary-container": "#00311f",
+            "on-background": "#dae2fd",
+            "tertiary-fixed-dim": "#ffb95f",
+            "on-surface": "#dae2fd",
+            "on-tertiary-fixed-variant": "#653e00",
+            "on-tertiary": "#472a00",
+            "secondary-container": "#00a572",
+            "error": "#ffb4ab",
+            "tertiary-container": "#ffc681",
+            "on-tertiary-fixed": "#2a1700",
+            "tertiary-fixed": "#ffddb8",
+            "on-error-container": "#ffdad6",
+            "outline": "#849396",
+            "primary-container": "#00e5ff",
+            "secondary-fixed": "#6ffbbe",
+            "on-primary-fixed-variant": "#004f58",
+            "surface-container-highest": "#2d3449",
+            "background": "#0b1326",
+            "primary-fixed-dim": "#00daf3",
+            "secondary-fixed-dim": "#4edea3",
+            "primary-fixed": "#9cf0ff",
+            "on-primary-fixed": "#001f24",
+            "surface": "#0b1326",
+            "on-secondary-fixed": "#002113",
+            "primary": "#c3f5ff",
+            "surface-variant": "#2d3449",
+            "error-container": "#93000a",
+            "surface-container": "#171f33",
+            "on-primary-container": "#00626e",
+            "surface-container-high": "#222a3d",
+            "inverse-surface": "#dae2fd",
+            "tertiary": "#ffe9d3",
+            "surface-container-low": "#131b2e",
+            "surface-tint": "#00daf3",
+            "surface-dim": "#0b1326",
+            "surface-container-lowest": "#060e20",
+            "on-surface-variant": "#bac9cc",
+            "on-secondary-fixed-variant": "#005236",
+            "on-secondary": "#003824",
+            "secondary": "#4edea3",
+            "on-tertiary-container": "#7e4e00",
+            "outline-variant": "#3b494c",
+            "inverse-primary": "#006875",
+            "on-primary": "#00363d",
+            "surface-bright": "#31394d"
+          },
+          "borderRadius": {
+            "DEFAULT": "2px",
+            "lg": "4px",
+            "xl": "8px",
+            "full": "12px"
+          },
+          "spacing": {
+            "gutter": "16px",
+            "margin-mobile": "16px",
+            "margin-desktop": "32px",
+            "base": "4px",
+            "container-max": "1440px"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Geist"],
+            "code-md": ["JetBrains Mono"],
+            "label-caps": ["JetBrains Mono"],
+            "headline-lg": ["Geist"],
+            "headline-xl": ["Geist"],
+            "code-sm": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+            "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}],
+            "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+            "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "code-sm": ["12px", {"lineHeight": "18px", "fontWeight": "400"}],
+            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+            "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      line-height: 1;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #060e20; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #3b494c; border-radius: 2px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #849396; }
+    .code-highlight-keyword { color: #4edea3; }
+    .code-highlight-type { color: #00daf3; }
+    .code-highlight-string { color: #ffb95f; }
+    .code-highlight-comment { color: #849396; font-style: italic; }
+  </style>
+</head>
+<body class="bg-background text-on-background selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col overflow-hidden">
+  <!-- TopAppBar -->
+  <header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop h-16 bg-surface-container-low/60 backdrop-blur-xl border-b border-outline-variant">
+    <div class="flex items-center gap-8">
+      <span class="font-headline-lg text-headline-lg font-bold text-primary tracking-tighter">StencilGuard</span>
+      <nav class="hidden md:flex gap-6">
+        <a class="text-primary font-bold border-b-2 border-primary pb-1 font-body-md text-body-md transition-colors duration-200" href="#">Editor</a>
+        <a class="text-on-surface-variant font-medium font-body-md text-body-md hover:text-primary-fixed-dim transition-colors duration-200" href="#">Scenarios</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-4">
+      <button id="analyzeButton" class="px-5 py-1.5 bg-secondary text-on-secondary rounded-lg font-label-caps text-label-caps font-bold hover:shadow-[0_0_10px_rgba(78,222,163,0.5)] active:scale-95 transition-all">Analyze</button>
+      <button id="runButton" class="px-5 py-1.5 bg-primary-container text-on-primary-container rounded-lg font-label-caps text-label-caps font-bold hover:shadow-[0_0_10px_rgba(0,229,255,0.5)] active:scale-95 transition-all">Run</button>
+      <button id="copyButton" class="px-4 py-1.5 font-label-caps text-label-caps text-on-surface-variant hover:text-secondary transition-colors active:scale-95">Copy</button>
+    </div>
+  </header>
+
+  <div class="flex flex-1 pt-16 h-screen">
+    <!-- SideNavBar -->
+    <aside class="fixed left-0 top-16 bottom-0 w-64 flex flex-col bg-surface-container-lowest border-r border-outline-variant py-4">
+      <div class="px-6 mb-6">
+        <div class="flex items-center gap-3 p-3 bg-surface-container-high rounded-xl border border-outline-variant">
+          <div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined">terminal</span>
+          </div>
+          <div>
+            <p class="font-label-caps text-label-caps text-primary uppercase">Four Codebases</p>
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              <p class="text-[10px] text-on-surface-variant font-medium">Ready</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav class="flex-1 px-2 space-y-2 overflow-y-auto custom-scrollbar" id="scenarioList"></nav>
+      <div class="px-4 pt-4 border-t border-outline-variant">
+        <button id="resetButton" class="w-full py-2 bg-surface-container-highest border border-outline-variant text-on-surface font-bold text-label-caps rounded hover:bg-outline-variant transition-colors active:translate-x-1">
+          Reset
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-64 mr-[320px] flex-1 flex flex-col bg-surface overflow-hidden">
+      <!-- Breadcrumbs -->
+      <div class="h-10 border-b border-outline-variant flex items-center px-4 bg-surface-container-low text-code-sm">
+        <div class="flex items-center gap-2 text-on-surface-variant">
+          <span>Sequential C</span>
+          <span class="material-symbols-outlined text-[14px]">chevron_right</span>
+          <span class="text-primary font-medium">Code Editor</span>
+        </div>
+      </div>
+
+      <!-- Code Editor Area -->
+      <div class="flex-1 flex overflow-hidden">
+        <!-- Line Numbers -->
+        <div class="w-12 bg-surface-container-lowest border-r border-outline-variant flex flex-col items-center pt-4 font-code-sm text-on-surface-variant/40 select-none overflow-hidden" id="lineNumbers">
+        </div>
+        <!-- Code Area -->
+        <div class="flex-1 p-4 overflow-auto custom-scrollbar">
+          <textarea id="sourceEditor" class="w-full h-full bg-transparent border-none focus:ring-0 font-code-md text-code-md text-on-surface resize-none" spellcheck="false" placeholder="// Paste your C code here..."></textarea>
+        </div>
+      </div>
+
+      <!-- Terminal / Output Area -->
+      <div class="h-1/4 border-t border-outline-variant bg-surface-container-lowest p-4 font-code-sm overflow-y-auto custom-scrollbar">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-label-caps text-label-caps text-on-surface-variant">Compiler Log</span>
+        </div>
+        <pre id="logOutput" class="text-on-surface-variant space-y-1"></pre>
+      </div>
+    </main>
+
+    <!-- Right Sidebar: Analysis Results -->
+    <aside class="fixed right-0 top-16 bottom-0 w-[320px] bg-surface-container-low border-l border-outline-variant flex flex-col p-6 overflow-y-auto custom-scrollbar">
+      <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-6 border-b border-outline-variant pb-4">Analysis Results</h2>
+      
+      <div class="space-y-6 flex-1">
+        <!-- Decision Status -->
+        <section>
+          <label class="font-label-caps text-label-caps text-on-surface-variant block mb-3">Status</label>
+          <div class="p-3 bg-surface-container-highest border border-outline-variant rounded-lg">
+            <span id="statusPill" class="font-body-md text-body-md text-on-surface">idle</span>
+          </div>
+        </section>
+
+        <!-- Loop Counters -->
+        <section class="grid grid-cols-2 gap-3">
+          <div class="bg-surface-container-highest p-4 rounded-lg border border-outline-variant">
+            <div class="text-on-surface-variant text-[10px] font-label-caps">Loops Found</div>
+            <div class="text-primary font-headline-lg text-2xl" id="loopCount">0</div>
+          </div>
+          <div class="bg-surface-container-highest p-4 rounded-lg border border-outline-variant">
+            <div class="text-on-surface-variant text-[10px] font-label-caps">Parallelizable</div>
+            <div class="text-secondary font-headline-lg text-2xl" id="acceptedCount">0</div>
+          </div>
+        </section>
+
+        <!-- Generated Code Section -->
+        <section>
+          <label class="font-label-caps text-label-caps text-on-surface-variant block mb-3">Generated OpenMP</label>
+          <div class="bg-surface-container-highest p-3 rounded-lg border border-outline-variant font-code-sm text-code-sm overflow-auto max-h-40 custom-scrollbar">
+            <pre id="generatedCode" class="text-on-surface"></pre>
+          </div>
+        </section>
+
+        <!-- Decision Details -->
+        <section>
+          <label class="font-label-caps text-label-caps text-on-surface-variant block mb-3">Dependence Board</label>
+          <div id="decisionList" class="space-y-2 max-h-32 overflow-y-auto custom-scrollbar"></div>
+        </section>
+
+        <!-- Performance Metrics -->
+        <section class="bg-gradient-to-br from-surface-container-high to-surface-container-low p-4 rounded-xl border border-outline-variant">
+          <h3 class="font-label-caps text-[10px] text-on-surface-variant/70 mb-3 uppercase tracking-widest">Performance</h3>
+          <div class="space-y-3">
+            <div class="flex justify-between text-code-sm">
+              <span class="text-on-surface-variant">Baseline</span>
+              <span class="text-primary" id="baselineTime">--</span>
+            </div>
+            <div class="flex justify-between text-code-sm">
+              <span class="text-on-surface-variant">OpenMP</span>
+              <span class="text-secondary" id="parallelTime">--</span>
+            </div>
+            <div class="flex justify-between text-code-sm">
+              <span class="text-on-surface-variant">Speedup</span>
+              <span class="text-primary-fixed-dim font-bold" id="speedupValue">--</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Primary Action -->
+      <div class="mt-auto pt-6 border-t border-outline-variant">
+        <p class="text-[10px] text-on-surface-variant/60 text-center mb-3 font-code-sm">CSCI465 / ECEN433</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Footer Status Bar -->
+  <footer class="fixed bottom-0 right-0 left-64 h-8 flex items-center justify-between px-gutter z-40 bg-surface-container-lowest border-t border-outline-variant">
+    <div class="flex items-center gap-4 text-on-surface-variant font-code-sm">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span>Ready</span>
+      </div>
+      <div class="h-3 w-[1px] bg-outline-variant"></div>
+      <span>StencilGuard v1.0</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

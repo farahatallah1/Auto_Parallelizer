@@ -1,0 +1,5 @@
+scenario,title,status,correct,baseline_time,openmp_time,speedup
+mandelbrot,Mandelbrot Pixel Renderer,ok,True,0.181184,0.028585,6.338
+box_blur,Box Blur Image Filter,ok,True,0.036878,0.006283,5.869
+jacobi_heat,Jacobi Heat Diffusion,ok,True,0.180278,0.062972,2.863
+gauss_seidel,Gauss-Seidel Relaxation,blocked,,,,

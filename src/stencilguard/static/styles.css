@@ -1,0 +1,405 @@
+/* StencilGuard - Minimal CSS (Tailwind CSS is used in template) */
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060e20;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b494c;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #849396;
+}
+
+/* Selection styling */
+::selection {
+  background-color: rgba(0, 229, 255, 0.2);
+  color: #c3f5ff;
+}
+
+/* Textarea default styling */
+textarea {
+  font-family: "JetBrains Mono", "Courier New", monospace;
+}
+
+/* Pre block styling */
+pre {
+  overflow: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+button, textarea, pre {
+  font: inherit;
+}
+
+button {
+  border: 1px solid var(--ink);
+  background: var(--panel);
+  color: var(--ink);
+  min-height: 36px;
+  padding: 0 14px;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.shell {
+  width: min(1780px, calc(100vw - 28px));
+  margin: 0 auto;
+  padding: 18px 0 28px;
+}
+
+.topbar {
+  min-height: 132px;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 18px;
+  border: 2px solid var(--ink);
+  background: var(--panel);
+  padding: 18px;
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  letter-spacing: 0;
+  color: var(--coral);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-family: Cambria, Georgia, serif;
+  font-size: clamp(34px, 5vw, 68px);
+  line-height: 0.95;
+}
+
+.subtitle {
+  max-width: 760px;
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.meters {
+  display: grid;
+  grid-template-columns: repeat(3, 130px);
+  gap: 10px;
+}
+
+.meters div {
+  border: 1px solid var(--line);
+  background: #f9fbfb;
+  padding: 10px;
+}
+
+.meters span {
+  display: block;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.meters small {
+  color: var(--muted);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 270px minmax(430px, 1fr) minmax(430px, 1fr) 330px;
+  gap: 14px;
+  margin-top: 18px;
+  align-items: stretch;
+}
+
+.scenarioRail, .editorDeck, .generatedDeck, .decisionDeck, .logPanel {
+  border: 2px solid var(--ink);
+  background: var(--panel);
+  box-shadow: 5px 5px 0 var(--ink);
+  min-width: 0;
+}
+
+.railTitle, .panelTitle {
+  min-height: 48px;
+  border-bottom: 2px solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  font-weight: 800;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.scenarioList {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+}
+
+.scenarioCard {
+  width: 100%;
+  text-align: left;
+  display: grid;
+  gap: 5px;
+  min-height: 92px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.scenarioCard.selected {
+  background: #dff6f5;
+}
+
+.scenarioCard span {
+  font-weight: 800;
+}
+
+.scenarioCard small {
+  color: var(--muted);
+}
+
+.scenarioCard em {
+  color: var(--coral);
+  font-style: normal;
+  font-weight: 800;
+}
+
+textarea {
+  width: 100%;
+  height: 610px;
+  border: 0;
+  resize: none;
+  outline: 0;
+  padding: 16px;
+  background: #121a22;
+  color: #e8f4f5;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.52;
+}
+
+pre {
+  height: 610px;
+  margin: 0;
+  overflow: auto;
+  padding: 16px;
+  background: #fbfbf6;
+  color: #16212d;
+  font-family: "Cascadia Mono", Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.52;
+  white-space: pre;
+}
+
+.badge {
+  border: 1px solid var(--ink);
+  padding: 4px 8px;
+  background: #dff6f5;
+}
+
+.dependencyMap {
+  width: 210px;
+  height: 210px;
+  margin: 18px auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  transform: rotate(-3deg);
+}
+
+.cell {
+  border: 2px solid var(--ink);
+  background: #f2efe5;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.cell.write {
+  background: var(--coral);
+}
+
+.cell.read {
+  background: var(--cyan);
+}
+
+.cell.hot {
+  background: #f4c95d;
+}
+
+.decisionList {
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+}
+
+.decision {
+  border: 1px solid var(--ink);
+  padding: 12px;
+  background: #fff;
+}
+
+.decision.safe {
+  border-left: 9px solid var(--green);
+}
+
+.decision.unsafe {
+  border-left: 9px solid var(--coral);
+}
+
+.decision div {
+  display: grid;
+  gap: 4px;
+}
+
+.decision span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.decision code {
+  display: block;
+  margin: 10px 0;
+  padding: 8px;
+  background: #101820;
+  color: #dff6f5;
+  overflow-x: auto;
+}
+
+.decision ul {
+  margin: 0;
+  padding-left: 18px;
+  color: #334155;
+}
+
+.resultsBand {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr)) minmax(240px, 1.4fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.resultCard, .speedRail, .evidenceGrid article {
+  border: 2px solid var(--ink);
+  background: var(--panel);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.resultCard {
+  padding: 14px;
+  min-height: 96px;
+}
+
+.resultCard p {
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+
+.resultCard strong {
+  font-size: 30px;
+}
+
+.resultCard.accent {
+  background: #e9fbff;
+}
+
+.resultCard.success {
+  background: #e8f7ee;
+}
+
+.speedRail {
+  position: relative;
+  overflow: hidden;
+  min-height: 96px;
+  background: repeating-linear-gradient(90deg, #f9fbfb 0 28px, #eef4f4 28px 56px);
+}
+
+#speedBar {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--teal), var(--coral));
+  transition: width 400ms ease;
+}
+
+.evidenceGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.evidenceGrid article {
+  padding: 18px;
+}
+
+.evidenceGrid h2 {
+  margin: 0 0 10px;
+  font-family: Cambria, Georgia, serif;
+}
+
+.evidenceGrid p {
+  margin: 0;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.logPanel {
+  margin-top: 18px;
+}
+
+#logOutput {
+  height: 180px;
+  background: var(--night);
+  color: #dff6f5;
+}
+
+@media (max-width: 1280px) {
+  .workspace {
+    grid-template-columns: 260px 1fr 1fr;
+  }
+
+  .decisionDeck {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 860px) {
+  .topbar, .workspace, .resultsBand, .evidenceGrid {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .meters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  textarea, pre {
+    height: 430px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+  }
+}
