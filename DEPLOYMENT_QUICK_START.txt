@@ -1,0 +1,125 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                    STENCILGUARD GITHUB DEPLOYMENT STEPS                      ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+✅ COMPLETED:
+  • Git repository initialized
+  • All files committed (27 files)
+  • .gitignore created
+  • Ready to push!
+
+📋 NEXT STEPS (Follow in order):
+
+┌─ STEP 1: Create GitHub Repository ─────────────────────────────────────────┐
+│                                                                             │
+│  1. Go to: https://github.com/new                                          │
+│  2. Fill in:                                                                │
+│     - Repository name: stencilguard                                        │
+│     - Description: CSCI465/ECEN433 Auto-parallelizer                       │
+│     - Visibility: Public                                                    │
+│  3. Do NOT check "Initialize with README"                                  │
+│  4. Click "Create repository"                                              │
+│                                                                             │
+│  ⏱️  Time: 1 minute                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 2: Push Code to GitHub ──────────────────────────────────────────────┐
+│                                                                             │
+│  Copy and paste these commands in PowerShell:                              │
+│                                                                             │
+│  cd "C:\Users\farah\Downloads\farah project\farah project"                │
+│  git remote add origin https://github.com/YOUR_USERNAME/stencilguard.git  │
+│  git branch -M main                                                         │
+│  git push -u origin main                                                    │
+│                                                                             │
+│  ⚠️  Replace YOUR_USERNAME with your GitHub username!                      │
+│  ⏱️  Time: 2 minutes                                                         │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 3: Deploy to Render.com (Get Live URL) ─────────────────────────────┐
+│                                                                             │
+│  1. Go to: https://render.com                                              │
+│  2. Sign up with GitHub (easier!)                                          │
+│  3. Click: New + → Web Service                                             │
+│  4. Connect your GitHub repository                                         │
+│  5. Configure:                                                              │
+│     - Name: stencilguard                                                   │
+│     - Environment: Python 3                                                │
+│     - Build: pip install -r requirements.txt                               │
+│     - Start: python -m src.stencilguard.app --host 0.0.0.0 --port $PORT  │
+│  6. Click "Create Web Service"                                             │
+│  7. Wait 2-3 minutes for deployment                                        │
+│                                                                             │
+│  ✨ You'll get a live URL like: https://stencilguard-xxxx.onrender.com    │
+│  ⏱️  Time: 5 minutes (plus deployment time)                                │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─ STEP 4: Share with Your Instructor ──────────────────────────────────────┐
+│                                                                             │
+│  Provide these links:                                                       │
+│  • GitHub: https://github.com/YOUR_USERNAME/stencilguard                  │
+│  • Live App: https://stencilguard-xxxx.onrender.com                       │
+│                                                                             │
+│  They can:                                                                  │
+│  ✓ View your code on GitHub                                               │
+│  ✓ Test the live app online                                               │
+│  ✓ See your modern UI and analysis tools                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+📊 REPOSITORY STATUS:
+
+  Files Committed:  27
+  Branches:         main (ready)
+  Remote:           Not yet configured (Step 2)
+  Deployment:       Not yet configured (Step 3)
+
+💾 WHAT'S INCLUDED:
+
+  Source Code:
+  ✓ Flask application (app.py)
+  ✓ Modern UI with Tailwind CSS
+  ✓ Dependence analyzer (analyzer.py)
+  ✓ Compiler and runner (runner.py)
+  ✓ Test scenarios (Mandelbrot, Box Blur, Jacobi, Gauss-Seidel)
+
+  Documentation:
+  ✓ README.md - Project overview
+  ✓ DEPLOYMENT.md - Deployment options
+  ✓ UI_UPDATE_SUMMARY.md - UI changes
+  ✓ GITHUB_DEPLOYMENT.md - This guide
+
+  Configuration:
+  ✓ Procfile - For Render/Heroku
+  ✓ runtime.txt - Python version
+  ✓ requirements.txt - Dependencies
+  ✓ .gitignore - Git ignore rules
+
+🚀 QUICK START (Copy & Paste):
+
+  # Step 1: Verify local commit
+  git log --oneline
+
+  # Step 2: Add GitHub remote (replace USERNAME)
+  git remote add origin https://github.com/USERNAME/stencilguard.git
+
+  # Step 3: Push to GitHub
+  git push -u origin main
+
+  # Done! Check: https://github.com/USERNAME/stencilguard
+
+📝 COMMON ISSUES:
+
+  Q: "fatal: remote origin already exists"
+     A: git remote remove origin  (then try again)
+
+  Q: "Permission denied (publickey)"
+     A: Set up SSH key or use HTTPS with GitHub token
+        https://docs.github.com/en/authentication
+
+  Q: "Branch 'main' not found"
+     A: git branch -M main  (rename to main first)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ready to deploy? Follow STEP 1, then STEP 2, then STEP 3!
+For detailed instructions, see: GITHUB_DEPLOYMENT.md
